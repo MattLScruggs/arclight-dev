@@ -11,8 +11,6 @@ website:
     left:
       - text: Home
         href: index.qmd
-      - text: Essays and Articles
-        href: local_ai.qmd
       - text: Model Documentation
         href: exec_summary.qmd
       - text: Technical Roadmap
