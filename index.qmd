@@ -1,10 +1,10 @@
 ---
-title: "Hi, I'm Matt Scruggs, MPH, MSDA"
+title: "Welcome to the Arclight Project"
 pagetitle: "Matt Scruggs, Data Scientist"
-image: images/profile_photo_bw.jpg
+image: images/solarpunk_epi.jpg
 about:
   template: trestles
-  image-width: 100%
+  image-width: 75%
   image-shape: rectangle
 ---
 
