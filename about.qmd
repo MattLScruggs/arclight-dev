@@ -2,7 +2,7 @@
 title: "About Matt Scruggs"
 about:
   template: trestles
-  image: images/profile-photo-bw.jpg
+  image: images/profile_photo_bw.jpg
   image-width: 75%
 ---
 
