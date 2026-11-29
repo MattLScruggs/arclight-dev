@@ -11,7 +11,7 @@ about:
 
 ## Sustainable Local AI for Public Health
 
-Welcome to the Arclight Project. This is an effort to explore the development of Domain-Specific Small Foundation Models for public health and epidemiology. 
+Welcome to the Arclight Project. This is an effort to explore the development of Domain-Specific Small Foundation Models for public health and epidemiology.
 
 ------------------------------------------------------------------------
 
@@ -36,4 +36,3 @@ The Arclight Project is developed and led by Matt Scruggs, a data science profes
 ### Want to know more?
 
 [View the Arclight model documentation](/exec_summary.qmd)
-
