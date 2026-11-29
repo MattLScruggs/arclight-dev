@@ -13,8 +13,6 @@ website:
         href: index.qmd
       - text: Model Documentation
         href: exec_summary.qmd
-      - text: Technical Roadmap
-        href: tech_roadmap.qmd
     right:
       - text: About Me
         href: about.qmd

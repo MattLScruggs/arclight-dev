@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Arclight-FEBE v1.0</title>
+<title>Arclight Documentation</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -79,20 +79,48 @@ ul.task-list li input[type="checkbox"] {
 <script>
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-listing .list');
+    const listingTargetEl = window.document.querySelector('#listing-adrs .list');
     if (!listingTargetEl) {
       // No listing discovered, do not attach.
       return; 
     }
 
     const options = {
-      valueNames: ['listing-title','listing-author',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-title-sort'] }],
+      valueNames: ['listing-title','listing-date',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-title-sort'] }],
       
       searchColumns: ["listing-title","listing-author"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-listing'] = new List('listing-listing', options);
+    window['quarto-listings']['listing-adrs'] = new List('listing-adrs', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+
+  window.addEventListener('hashchange',() => {
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  })
+  
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-notebooks .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-title',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-title-sort'] }],
+      
+      searchColumns: ["listing-title","listing-author"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-notebooks'] = new List('listing-notebooks', options);
 
     if (window['quarto-listing-loaded']) {
       window['quarto-listing-loaded']();
@@ -165,10 +193,6 @@ window.Quarto = {
     <a class="nav-link active" href="./exec_summary.html" aria-current="page"> 
 <span class="menu-text">Model Documentation</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./tech_roadmap.html"> 
-<span class="menu-text">Technical Roadmap</span></a>
-  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
@@ -201,13 +225,11 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#the-manifesto" id="toc-the-manifesto" class="nav-link active" data-scroll-target="#the-manifesto">The Manifesto</a>
-  <ul class="collapse">
-  <li><a href="#operational-challenges-in-public-health" id="toc-operational-challenges-in-public-health" class="nav-link" data-scroll-target="#operational-challenges-in-public-health">Operational Challenges in Public Health</a></li>
-  <li><a href="#bridging-the-gap-on-device-ai" id="toc-bridging-the-gap-on-device-ai" class="nav-link" data-scroll-target="#bridging-the-gap-on-device-ai">Bridging the Gap: On-Device AI</a></li>
-  <li><a href="#the-arclight-febe-solution-on-device-ai-for-frontline-response" id="toc-the-arclight-febe-solution-on-device-ai-for-frontline-response" class="nav-link" data-scroll-target="#the-arclight-febe-solution-on-device-ai-for-frontline-response">The Arclight-FEBE Solution: On-Device AI for Frontline Response</a></li>
-  </ul></li>
-  <li><a href="#engineering-decision-points" id="toc-engineering-decision-points" class="nav-link" data-scroll-target="#engineering-decision-points">Engineering Decision Points</a></li>
+  <li><a href="#what-is-arclight" id="toc-what-is-arclight" class="nav-link active" data-scroll-target="#what-is-arclight">What is Arclight?</a></li>
+  <li><a href="#why-does-it-need-to-exist" id="toc-why-does-it-need-to-exist" class="nav-link" data-scroll-target="#why-does-it-need-to-exist">Why does it need to exist?</a></li>
+  <li><a href="#where-do-the-models-run" id="toc-where-do-the-models-run" class="nav-link" data-scroll-target="#where-do-the-models-run">Where do the models run?</a></li>
+  <li><a href="#who-is-arclight-for" id="toc-who-is-arclight-for" class="nav-link" data-scroll-target="#who-is-arclight-for">Who is Arclight for?</a></li>
+  <li><a href="#how-does-it-work" id="toc-how-does-it-work" class="nav-link" data-scroll-target="#how-does-it-work">How does it work?</a></li>
   </ul>
 </nav>
     </div>
@@ -216,7 +238,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Arclight-FEBE v1.0</h1>
+<h1 class="title">Arclight Documentation</h1>
 <p class="subtitle lead">Manifesto and Engineering Log</p>
 </div>
 
@@ -234,45 +256,58 @@ window.Quarto = {
 </header>
 
 
-<section id="the-manifesto" class="level2">
-<h2 class="anchored" data-anchor-id="the-manifesto">The Manifesto</h2>
-<section id="operational-challenges-in-public-health" class="level3">
-<h3 class="anchored" data-anchor-id="operational-challenges-in-public-health">Operational Challenges in Public Health</h3>
-<p>Local health departments operate on the front lines of disease surveillance and outbreak response, yet they routinely face severe resource constraints. Persistent underfunding and staffing shortages make deploying complex cloud infrastructure, managing heavy pipelines, or maintaining continuous subscription APIs practical impossibilities.</p>
-<p>Furthermore, field epidemiologists work in harsh environments where connectivity is unreliable. Data collected during investigations is complex, highly contextual, and contains sensitive Protected Health Information (PHI). Standard consumer AI models carry severe data privacy risks and offer little defense against hallucinations, risking misallocated resources and public mistrust.</p>
+<section id="what-is-arclight" class="level3">
+<h3 class="anchored" data-anchor-id="what-is-arclight">What is Arclight?</h3>
+<p>The Arclight model suite is a reference architecture for a Domain-Specific Small Foundation Model (DSSFM). This is a model that has a broad baseline capability and can be fine tuned or harnessed for a variety of use cases for a specific domain. The Arclight architecture focuses on public health and epidemiology, and is built from the ground up for that purpose.</p>
 </section>
-<section id="bridging-the-gap-on-device-ai" class="level3">
-<h3 class="anchored" data-anchor-id="bridging-the-gap-on-device-ai">Bridging the Gap: On-Device AI</h3>
-<p>Critical public health interventions rarely occur in climate-controlled offices; they unfold in rural clinics, border settlements, and post-disaster zones. Because modern tools rely heavily on the cloud, a dropped connection instantly freezes applications, forcing responders back to manual paper forms at the exact moment rapid data processing is vital.</p>
-<p>To solve this, public health tech must deploy local-first, quantized machine learning. By utilizing small language models (&lt;3B parameters) optimized for standard laptops and tablets, applications become fully self-sufficient. These specialized models extract symptoms, timelines, and risk factors from messy notes directly on-device without calling external servers.</p>
-<p>Running inference locally establishes a zero-trust privacy perimeter. Because sensitive patient details never leave the physical hard drive, organizations overcome major regulatory hurdles, avoid recurring server costs, and maintain complete data residency by default. Ultimately, sustainable AI for public health must treat internet connectivity as an unpredictable variable rather than a core requirement—ensuring field operations remain resilient against any crisis.</p>
+<section id="why-does-it-need-to-exist" class="level3">
+<h3 class="anchored" data-anchor-id="why-does-it-need-to-exist">Why does it need to exist?</h3>
+<p>Large Foundation Models, running on centralized servers and controlled by a handful of tech companies, are unsuitable for public health, for a variety of reasons:</p>
+<ul>
+<li><p>They are not HIPAA certified for secure data storage and processing, except under very specific use cases and conditions, with certain providers.</p></li>
+<li><p>They do not preserve patient privacy, even if PHI is not involved.</p></li>
+<li><p>They are heavily subsidized, meaning as the industry matures, the costs are likely to skyrocket.</p></li>
+<li><p>They require internet access, which is not available in many outbreak-prone areas</p></li>
+<li><p>They are unnecessary for most tasks- enterprise spend on foundation models is declining year over year</p></li>
+<li><p>They lock customers in via tech debt with application development</p></li>
+<li><p>They run on massive data centers, which can harm the communities public health is supposed to protect, via air, noise, and water pollution</p></li>
+</ul>
+<p>Arclight models are developed under an open-source license, and are designed to run locally, bypassing concerns about privacy, resource use, vendor lock-in, cost, and reliance on internet connectivity.</p>
 </section>
-<section id="the-arclight-febe-solution-on-device-ai-for-frontline-response" class="level3">
-<h3 class="anchored" data-anchor-id="the-arclight-febe-solution-on-device-ai-for-frontline-response">The Arclight-FEBE Solution: On-Device AI for Frontline Response</h3>
-<p>Designed explicitly for edge deployment, the Arclight architecture runs natively on handheld devices. By eliminating external network dependencies, it removes cloud setup overhead, API subscription costs, and data leakage risks. Despite a compact footprint, Arclight ingests unstructured field notes, images, and voice recordings, outputting tightly structured formats for dependable analytical use in any off-grid environment.</p>
-<p>The Arclight- Field Epidemiology By Epidemiologists (FEBE) project serves as an open-source proof of concept demonstrating Arclight in practice. FEBE provides an accessible framework for academic and research institutions worldwide to build, adapt, and deploy custom epidemiological tools directly into field hands.</p>
-<hr>
+<section id="where-do-the-models-run" class="level3">
+<h3 class="anchored" data-anchor-id="where-do-the-models-run">Where do the models run?</h3>
+<p>Arclight models are designed to be deployed in cross-platform applications, running locally. They are designed for minimal memory footprints and use standard containerization practices. They can also be run on private servers, to allow access for multiple users.</p>
 </section>
+<section id="who-is-arclight-for" class="level3">
+<h3 class="anchored" data-anchor-id="who-is-arclight-for">Who is Arclight for?</h3>
+<p>Arclight models are designed for resource-constrained local health departments and healthcare providers that could benefit from end uses such as:</p>
+<ul>
+<li><p>Converting messy patient notes or epidemiological field reports into structured tables for analysis</p></li>
+<li><p>Cross referencing existing public health literature for relevant trends and diagnoses</p></li>
+<li><p>Flagging misinformation and identifying peer reviewed research that contradicts claims</p></li>
+<li><p>Parsing vast amounts of clinical notes and reports to identify trends and patterns</p></li>
+</ul>
 </section>
-<section id="engineering-decision-points" class="level2">
-<h2 class="anchored" data-anchor-id="engineering-decision-points">Engineering Decision Points</h2>
-
-
-
-</section>
-
-<div class="quarto-listing quarto-listing-container-table" id="listing-listing">
+<section id="how-does-it-work" class="level3">
+<h3 class="anchored" data-anchor-id="how-does-it-work">How does it work?</h3>
+<section id="architecture-decision-records" class="level4">
+<h4 class="anchored" data-anchor-id="architecture-decision-records">Architecture Decision Records</h4>
+<p>The Architecture Decision Records (ADRs) linked below provide a log of the challenges, the resulting model design decisions, and the corresponding rationale, along with risk mitigation plans for each decision.</p>
+<div id="listing-adrs" class="quarto-listing quarto-listing-container-table">
 <div class="listing-actions-group">
    <div class="input-group input-group-sm quarto-listing-sort">
     <span class="input-group-text"><i class="bi bi-sort-down"></i></span>
-    <select id="listing-listing-sort" class="form-select" aria-label="Order By" onchange="window['quarto-listings']['listing-listing'].sort(this.options[this.selectedIndex].value, { order: this.options[this.selectedIndex].getAttribute('data-direction')})">
+    <select id="listing-adrs-sort" class="form-select" aria-label="Order By" onchange="window['quarto-listings']['listing-adrs'].sort(this.options[this.selectedIndex].value, { order: this.options[this.selectedIndex].getAttribute('data-direction')})">
       <option value="" disabled="" selected="" hidden="">Order By</option>
       <option value="index" data-direction="asc">Default</option>
+      <option value="listing-date-sort" data-direction="asc">
+        Date - Oldest
+      </option>
+      <option value="listing-date-sort" data-direction="desc">
+        Date - Newest
+      </option>
       <option value="listing-title-sort" data-direction="asc">
         Title
-      </option>
-      <option value="listing-author" data-direction="asc">
-        Author
       </option>
     </select>
   </div>
@@ -290,7 +325,7 @@ window.Quarto = {
 </th>
 
 <th>
-<a class="sort" data-sort="listing-author" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">Author</a>
+<a class="sort" data-sort="listing-date-sort" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">Date</a>
 </th>
 
 </tr>
@@ -302,7 +337,7 @@ window.Quarto = {
 <a href="./adrs/adr-01.html" class="title listing-title">Architecture Decision Record (ADR) 001- Local-First Architecture</a>
 </td>
 <td>
-<span class="listing-author">&nbsp;</span>
+<span class="listing-date">&nbsp;</span>
 </td>
 
 </tr>
@@ -312,7 +347,7 @@ window.Quarto = {
 <a href="./adrs/adr-02.html" class="title listing-title">Architecture Decision Record (ADR) 002- Dataset Engineering</a>
 </td>
 <td>
-<span class="listing-author">&nbsp;</span>
+<span class="listing-date">&nbsp;</span>
 </td>
 
 </tr>
@@ -322,7 +357,7 @@ window.Quarto = {
 <a href="./adrs/adr-03.html" class="title listing-title">Architecture Decision Record (ADR) 003- Training From Scratch</a>
 </td>
 <td>
-<span class="listing-author">&nbsp;</span>
+<span class="listing-date">&nbsp;</span>
 </td>
 
 </tr>
@@ -330,7 +365,58 @@ window.Quarto = {
 </tbody>
 </table>
 <div class="listing-no-matching d-none">No matching items</div>
-</div></main> <!-- /main -->
+</div>
+</section>
+<section id="development-notebooks" class="level4">
+<h4 class="anchored" data-anchor-id="development-notebooks">Development Notebooks</h4>
+<p>For transparency’s sake, Arclight has been developed using Jupyter notebooks, in order to clearly showcase each facet of the code. Cells in the end of the notebook write a conversion to a python script, for production execution purposes.</p>
+<div id="listing-notebooks" class="quarto-listing quarto-listing-container-table">
+<div class="listing-actions-group">
+   <div class="input-group input-group-sm quarto-listing-sort">
+    <span class="input-group-text"><i class="bi bi-sort-down"></i></span>
+    <select id="listing-notebooks-sort" class="form-select" aria-label="Order By" onchange="window['quarto-listings']['listing-notebooks'].sort(this.options[this.selectedIndex].value, { order: this.options[this.selectedIndex].getAttribute('data-direction')})">
+      <option value="" disabled="" selected="" hidden="">Order By</option>
+      <option value="index" data-direction="asc">Default</option>
+      <option value="listing-title-sort" data-direction="asc">
+        Title
+      </option>
+    </select>
+  </div>
+    <div class="input-group input-group-sm quarto-listing-filter">
+      <span class="input-group-text"><i class="bi bi-search"></i></span>
+      <input type="text" class="search form-control" placeholder="Filter">
+    </div>
+</div>
+<table class="quarto-listing-table table">
+<thead>
+<tr>
+
+<th>
+<a class="sort" data-sort="listing-title-sort" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">Title</a>
+</th>
+
+</tr>
+</thead>
+<tbody class="list">
+
+<tr data-index="0" data-listing-file-modified-sort="1794537269220" data-listing-reading-time-sort="1" data-listing-word-count-sort="53" data-listing-title-sort="Builds custom tokenizer using subset of epidemiological data" data-listing-filename-sort="BPE_Tokenizer.ipynb">
+<td>
+<a href="./notebooks/BPE_Tokenizer.html" class="title listing-title">Builds custom tokenizer using subset of epidemiological data</a>
+</td>
+
+</tr>
+
+</tbody>
+</table>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
+
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

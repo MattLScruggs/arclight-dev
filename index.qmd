@@ -1,16 +1,17 @@
 ---
 title: "Welcome to the Arclight Project"
-pagetitle: "Matt Scruggs, Data Scientist"
+subtite: "Sustainable local AI for Public Health"
+pagetitle: "Welcome to the Arclight Project"
 image: images/solarpunk_epi.jpg
 about:
   template: trestles
-  image-width: 75%
+  image-width: 100%
   image-shape: rectangle
 ---
 
-I am a data science leader specializing in the intersection of machine learning and infectious disease. By combining a Master of Public Health and Epidemiology with a Master of Science in Data Analytics, I build targeted artificial intelligence systems designed for the realities of field medicine.
+## Sustainable Local AI for Public Health
 
-Currently, I am developing *Arclight-FEBE*, a proof-of-concept small language model engineered for the epidemiology domain. It serves as the foundation for the broader *Arclight* reference architecture: a framework for deploying local, edge-capable language models that prioritize data privacy, offline functionality, and operational resilience in restricted environments.
+Welcome to the Arclight Project. This is an effort to explore the development of Domain-Specific Small Foundation Models for public health and epidemiology. 
 
 ------------------------------------------------------------------------
 
@@ -28,8 +29,11 @@ Cutting-edge foundation models running on massive data centers are financially a
 
 #### Arclight is a reference architecture designed to make this dream possible.
 
+The Arclight Project is developed and led by Matt Scruggs, a data science professional and epidemiologist. All code is freely available under the GNU General Public License v3.0.
+
 ------------------------------------------------------------------------
 
-[View the Arclight-FEBE documentation](/exec_summary.qmd)
+### Want to know more?
 
-[Check out the development roadmap](/tech_roadmap.qmd)
+[View the Arclight model documentation](/exec_summary.qmd)
+
