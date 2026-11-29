@@ -30,6 +30,6 @@ Cutting-edge foundation models running on massive data centers are financially a
 
 ------------------------------------------------------------------------
 
-[View the Arclight-FEBE documentation](/exec_summary.qmd).
+[View the Arclight-FEBE documentation](/exec_summary.qmd)
 
 [Check out the development roadmap](/tech_roadmap.qmd)
