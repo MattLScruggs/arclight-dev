@@ -2,7 +2,7 @@
 title: "Welcome to the Arclight Project"
 subtite: "Sustainable local AI for Public Health"
 pagetitle: "Welcome to the Arclight Project"
-image: images/solarpunk_epi.jpg
+image: images/solarpunk_epi2.jpg
 about:
   template: trestles
   image-width: 100%

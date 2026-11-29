@@ -18,7 +18,7 @@ listing:
 
 ### What is Arclight?
 
-![](images/two-future-visions.jpg)
+![](images/two-future-visions2.jpg)
 
 The Arclight model suite is a reference architecture for a Domain-Specific Small Foundation Model (DSSFM). This is a model that has a broad baseline capability and can be fine tuned or harnessed for a variety of use cases for a specific domain. The Arclight architecture focuses on public health and epidemiology, and is built from the ground up for that purpose.
 
