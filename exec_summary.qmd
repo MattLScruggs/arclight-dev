@@ -67,9 +67,8 @@ The Architecture Decision Records (ADRs) linked below provide a log of the chall
 ::: {#adrs}
 :::
 
-#### Development Notebooks
+#### Development Repo
 
 For transparency’s sake, Arclight has been developed using Jupyter notebooks, in order to clearly showcase each facet of the code. Cells in the end of the notebook write a conversion to a python script, for production execution purposes.
 
-::: {#notebooks}
-:::
+[See the development repo here](https://github.com/MattLScruggs/arclight-model)
