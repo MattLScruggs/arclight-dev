@@ -7,7 +7,7 @@ format: html
 
 ### 1. Context and problem statement
 
-To support field epidemiologists in resource-constrained, disconnected environments, the Arclight architecture must run entirely offline on standard edge hardware. This operational reality imposes a strict hardware limit, capping the model size at under 3 billion parameters. At this constrained scale, optimizing the model's capacity and processing efficiency for complex domain-specific public health data is critical for success.
+To support field epidemiologists in resource-constrained, disconnected environments, the Arclight architecture must run entirely offline on standard edge hardware. This operational reality imposes a strict hardware limit, capping the model size at under 1 billion parameters. At this constrained scale, optimizing the model's capacity and processing efficiency for complex domain-specific public health data is critical for success.
 
 ### 2. Decision
 
@@ -25,4 +25,4 @@ We will train a custom Small Language Model (SLM) from scratch, rather than cont
 
 - **Consequence:** Training a model from scratch introduces the risk of the model failing to learn baseline linguistic structures, as well as the risk of requiring unachievable amounts of compute and data.
 
-  - Mitigation: We will control these risks and downsides through strict data and architectural discipline. To prevent the model from wasting parameters on irrelevant noise, we will ensure high-quality, clean training data using a high-density synthetic domain corpus (the "Textbook Quality" paradigm). Additionally, we will utilize a highly capable architecture sized at approximately 1 billion parameters, which balances the representational power needed for semantic extraction with the ability to train iteratively and cost-effectively.
+  - Mitigation: We will control these risks and downsides through strict data and architectural discipline. To prevent the model from wasting parameters on irrelevant noise, we will ensure high-quality, clean training data using a high-density synthetic domain corpus (the "Textbook Quality" paradigm). Additionally, we will utilize a highly capable architecture sized at less than 1 billion parameters, which balances the representational power needed for semantic extraction with the ability to train iteratively and cost-effectively.

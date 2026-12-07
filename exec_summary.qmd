@@ -65,6 +65,6 @@ The Architecture Decision Records (ADRs) linked below provide a log of the chall
 
 #### Development Repo
 
-For transparency’s sake, Arclight has been developed using Jupyter notebooks, in order to clearly showcase each facet of the code. Cells in the end of the notebook write a conversion to a python script, for production execution purposes.
+Arclight is developed under the GNU General Public License. All development code is freely available in the repository linked below.
 
 [See the development repo here](https://github.com/MattLScruggs/arclight-model)
