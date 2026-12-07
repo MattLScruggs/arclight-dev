@@ -1,15 +1,5 @@
 [
   {
-    "listing": "/tech_roadmap.html",
-    "items": [
-      "/notebooks/BPE_Tokenizer.html"
-    ]
-  },
-  {
-    "listing": "/blog.html",
-    "items": []
-  },
-  {
     "listing": "/exec_summary.html",
     "items": [
       "/adrs/adr-01.html",
