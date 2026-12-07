@@ -10,10 +10,6 @@ listing:
     contents: adrs
     type: table
     fields: [title, date]
-  - id: notebooks
-    contents: notebooks
-    type: table
-    fields: [title]
 ---
 
 ### What is Arclight?
